@@ -44,7 +44,7 @@
 "Specify applications to open the encoded files" = "Velg program å åpne ferdige filer med.";
 
 /* No comment provided by engineer. */
-"Specify custom tag names for FLAC, Ogg Vorbis and Monkey's Audio files" = "Egendefinerte merkelappsnavn for FLAC, Ogg Vorbis og Monkey's Audio filer.";
+"Specify custom tag names for FLAC, Ogg Vorbis and WavPack files" = "Egendefinerte merkelappsnavn for FLAC, Ogg Vorbis og WavPack filer.";
 
 /* No comment provided by engineer. */
 "Specify the server used by MusicBrainz to retrieve disc information" = "Velg hvilken MusicBrainz server skal brukes til plateinformasjon";

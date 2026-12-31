@@ -6,8 +6,8 @@
 # Usage: Scripts/build_frameworks.sh [work dir]
 #
 # Requires Xcode, cmake, curl and git.
-# Most libraries are built with the Xcode projects from sbooth/AudioFrameworks; TagLib, mp4v2
-# and Monkey's Audio are built from newer API-compatible releases because the projects in
+# Most libraries are built with the Xcode projects from sbooth/AudioFrameworks; TagLib
+# and mp4v2 are built from newer API-compatible releases because the projects in
 # AudioFrameworks no longer match the sources they pin.
 
 set -euo pipefail
@@ -25,8 +25,6 @@ MIN_OS=12.0
 AUDIOFRAMEWORKS_COMMIT=b1d57b7
 TAGLIB_VERSION=1.13.1
 MP4V2_VERSION=2.1.3
-MAC_SDK_URL="https://monkeysaudio.com/files/MAC_1374_SDK.zip"
-MAC_SDK_SHA256=f58a62e82105ce6488d95d9beb53e8f6dd89e51a94e573bb759641a175445ad1
 
 mkdir -p "$WORK" "$OUT/logs"
 
@@ -71,11 +69,6 @@ fetch_sources() {
 
 	curl -sL "https://github.com/taglib/taglib/archive/refs/tags/v${TAGLIB_VERSION}.tar.gz" | tar -xz -C "$WORK"
 	curl -sL "https://github.com/enzo1982/mp4v2/archive/refs/tags/v${MP4V2_VERSION}.tar.gz" | tar -xz -C "$WORK"
-
-	rm -rf "$WORK/mac-sdk" && mkdir -p "$WORK/mac-sdk"
-	curl -fsL -o "$WORK/mac-sdk.zip" "$MAC_SDK_URL"
-	echo "$MAC_SDK_SHA256  $WORK/mac-sdk.zip" | shasum -a 256 -c -
-	tar -xf "$WORK/mac-sdk.zip" -C "$WORK/mac-sdk"
 }
 
 # ---------------------------------------------------------------------------
@@ -173,13 +166,12 @@ done
 
 build_cmake taglib "$WORK/taglib-$TAGLIB_VERSION" -DBUILD_TESTING=OFF -DBUILD_EXAMPLES=OFF -DBUILD_BINDINGS=OFF -DWITH_ZLIB=OFF
 build_cmake mp4v2 "$WORK/mp4v2-$MP4V2_VERSION" -DBUILD_UTILS=OFF
-build_cmake mac "$WORK/mac-sdk" -DBUILD_UTIL=OFF
 
 # WavPack's ChunkHeader collides with CarbonCore's; the original Max framework renamed it too
 sed -i '' -E 's/\} ChunkHeader;/} WPChunkHeader;/' "$REL/wavpack.framework/Versions/A/Headers/wavpack.h"
 
 mkdir -p "$DEST"
-for fw in FLAC cdparanoia cuetools discid lame mac mad mp4v2 mpcdec ogg shorten sndfile speex taglib vorbis wavpack; do
+for fw in FLAC cdparanoia cuetools discid lame mad mp4v2 mpcdec ogg shorten sndfile speex taglib vorbis wavpack; do
 	rm -rf "$DEST/$fw.framework"
 	cp -R "$REL/$fw.framework" "$DEST/"
 	printf '%-11s %s\n' "$fw" "$(lipo -archs "$DEST/$fw.framework/$fw")"

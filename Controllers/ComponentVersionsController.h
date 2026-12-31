@@ -24,7 +24,6 @@
 	NSString		*_lameVersion;
 	NSString		*_speexVersion;
 	NSString		*_libsndfileVersion;
-	NSString		*_macVersion;
 	NSString		*_wavPackVersion;
 }
 

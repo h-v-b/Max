@@ -78,7 +78,7 @@
                         </view>
                     </box>
                     <box fixedFrame="YES" title="libsndfile Conversie-bibliotheek" translatesAutoresizingMaskIntoConstraints="NO" id="22">
-                        <rect key="frame" x="297" y="16" width="278" height="138"/>
+                        <rect key="frame" x="157" y="16" width="278" height="138"/>
                         <autoresizingMask key="autoresizingMask"/>
                         <view key="contentView" id="6ly-fv-xnw">
                             <rect key="frame" x="3" y="3" width="272" height="120"/>
@@ -131,33 +131,6 @@
                             </subviews>
                         </view>
                     </box>
-                    <box fixedFrame="YES" title="Monkey's Audio Compressor" translatesAutoresizingMaskIntoConstraints="NO" id="37">
-                        <rect key="frame" x="17" y="16" width="278" height="138"/>
-                        <autoresizingMask key="autoresizingMask"/>
-                        <view key="contentView" id="RQi-vH-rMZ">
-                            <rect key="frame" x="3" y="3" width="272" height="120"/>
-                            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                            <subviews>
-                                <textField verticalHuggingPriority="750" horizontalCompressionResistancePriority="250" fixedFrame="YES" preferredMaxLayoutWidth="244" translatesAutoresizingMaskIntoConstraints="NO" id="39">
-                                    <rect key="frame" x="13" y="96" width="248" height="14"/>
-                                    <autoresizingMask key="autoresizingMask"/>
-                                    <textFieldCell key="cell" controlSize="small" sendsActionOnEndEditing="YES" alignment="center" title="System Font Text" id="58">
-                                        <font key="font" metaFont="message" size="11"/>
-                                        <color key="textColor" name="controlTextColor" catalog="System" colorSpace="catalog"/>
-                                        <color key="backgroundColor" name="controlColor" catalog="System" colorSpace="catalog"/>
-                                    </textFieldCell>
-                                    <connections>
-                                        <binding destination="-2" name="value" keyPath="macVersion" id="40"/>
-                                    </connections>
-                                </textField>
-                                <imageView fixedFrame="YES" translatesAutoresizingMaskIntoConstraints="NO" id="41">
-                                    <rect key="frame" x="105" y="11" width="64" height="77"/>
-                                    <autoresizingMask key="autoresizingMask"/>
-                                    <imageCell key="cell" refusesFirstResponder="YES" alignment="left" animates="YES" imageScaling="proportionallyDown" image="MonkeysAudio" id="59"/>
-                                </imageView>
-                            </subviews>
-                        </view>
-                    </box>
                     <box fixedFrame="YES" title="WavPack Encoder" translatesAutoresizingMaskIntoConstraints="NO" id="43">
                         <rect key="frame" x="17" y="158" width="278" height="138"/>
                         <autoresizingMask key="autoresizingMask"/>
@@ -193,7 +166,6 @@
     <resources>
         <image name="FLAC" width="262" height="130"/>
         <image name="LAME" width="356" height="236"/>
-        <image name="MonkeysAudio" width="64" height="64"/>
         <image name="Speex" width="181" height="80"/>
         <image name="WavPack" width="1351" height="873"/>
         <image name="libsndfile" width="367" height="98"/>

@@ -22,24 +22,7 @@
 #include <FLAC/format.h>
 #include <speex/speex.h>
 #include <sndfile/sndfile.h>
-#include <mac/All.h>
 #include <wavpack/wavpack.h>
-
-#include <wchar.h>
-
-@implementation NSString (WideCharSupport)
-
-+ (NSString *) stringWithWideString:(const wchar_t *)ws
-{
-	size_t buflen = 8 * wcslen(ws) + 1;
-	char *temp = (char *)malloc(buflen);
-	wcstombs(temp, ws, buflen);
-	NSString* retVal = [self stringWithUTF8String:temp];
-	free(temp);
-	return retVal;
-}
-
-@end
 
 static ComponentVersionsController *sharedController = nil;
 
@@ -77,7 +60,6 @@ static ComponentVersionsController *sharedController = nil;
 		
 		_flacVersion		= [NSString stringWithFormat:@"FLAC %s", FLAC__VERSION_STRING];
 		_lameVersion		= [NSString stringWithFormat:@"LAME %s", get_lame_version()];
-		_macVersion			= [NSString stringWithFormat:@"Monkey's Audio %@", [NSString stringWithWideString:APE_VER_FILE_VERSION_STR_WIDE]];
 
 		if(NULL != speexVersion) {
 			_speexVersion		= [NSString stringWithCString:speexVersion encoding:NSASCIIStringEncoding];

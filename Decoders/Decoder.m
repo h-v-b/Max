@@ -23,7 +23,6 @@
 #import "CircularBuffer.h"
 #import "FLACDecoder.h"
 #import "LibsndfileDecoder.h"
-#import "MonkeysAudioDecoder.h"
 #import "MPEGDecoder.h"
 #import "MusepackDecoder.h"
 #import "OggFLACDecoder.h"
@@ -64,8 +63,6 @@
 		result = [[FLACDecoder alloc] initWithFilename:filename];
 	else if([extension isEqualToString:@"oggflac"])
 		result = [[OggFLACDecoder alloc] initWithFilename:filename];
-	else if([extension isEqualToString:@"ape"])
-		result = [[MonkeysAudioDecoder alloc] initWithFilename:filename];
 	else if([extension isEqualToString:@"spx"])
 		result = [[OggSpeexDecoder alloc] initWithFilename:filename];
 	else if([extension isEqualToString:@"wv"])

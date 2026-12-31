@@ -152,7 +152,7 @@ GetBuiltinExtensions()
 {
 	@synchronized(sBuiltinExtensions) {
 		if(nil == sBuiltinExtensions) {
-			sBuiltinExtensions = [NSArray arrayWithObjects:@"ogg", @"flac", @"oga", @"oggflac", @"spx", @"ape", @"apl", @"mac", @"wv", @"shn", @"mpc", nil];
+			sBuiltinExtensions = [NSArray arrayWithObjects:@"ogg", @"flac", @"oga", @"oggflac", @"spx", @"wv", @"shn", @"mpc", nil];
 			[sBuiltinExtensions retain];
 		}
 	}

@@ -27,7 +27,6 @@
 #import "CoreAudioSettingsSheet.h"
 #import "LibsndfileSettingsSheet.h"
 #import "FLACSettingsSheet.h"
-#import "MonkeysAudioSettingsSheet.h"
 #import "WavPackSettingsSheet.h"
 #import "OggVorbisSettingsSheet.h"
 #import "MP3SettingsSheet.h"
@@ -89,7 +88,6 @@
 		// Add the built-in formats to the list
 		[_availableFormats addObject:[NSDictionary dictionaryWithObjects:[NSArray arrayWithObjects:NSLocalizedStringFromTable(@"FLAC", @"General", @""), NSLocalizedStringFromTable(@"Built-In", @"General", @""), [NSNumber numberWithInt:kComponentFLAC], nil] forKeys:[NSArray arrayWithObjects:@"name", @"source", @"component", nil]]];
 		[_availableFormats addObject:[NSDictionary dictionaryWithObjects:[NSArray arrayWithObjects:NSLocalizedStringFromTable(@"Ogg FLAC", @"General", @""), NSLocalizedStringFromTable(@"Built-In", @"General", @""), [NSNumber numberWithInt:kComponentOggFLAC], nil] forKeys:[NSArray arrayWithObjects:@"name", @"source", @"component", nil]]];
-		[_availableFormats addObject:[NSDictionary dictionaryWithObjects:[NSArray arrayWithObjects:NSLocalizedStringFromTable(@"Monkey's Audio", @"General", @""), NSLocalizedStringFromTable(@"Built-In", @"General", @""), [NSNumber numberWithInt:kComponentMonkeysAudio], nil] forKeys:[NSArray arrayWithObjects:@"name", @"source", @"component", nil]]];
 		[_availableFormats addObject:[NSDictionary dictionaryWithObjects:[NSArray arrayWithObjects:NSLocalizedStringFromTable(@"WavPack", @"General", @""), NSLocalizedStringFromTable(@"Built-In", @"General", @""), [NSNumber numberWithInt:kComponentWavPack], nil] forKeys:[NSArray arrayWithObjects:@"name", @"source", @"component", nil]]];
 		[_availableFormats addObject:[NSDictionary dictionaryWithObjects:[NSArray arrayWithObjects:NSLocalizedStringFromTable(@"Ogg Vorbis", @"General", @""), NSLocalizedStringFromTable(@"Built-In", @"General", @""), [NSNumber numberWithInt:kComponentOggVorbis], nil] forKeys:[NSArray arrayWithObjects:@"name", @"source", @"component", nil]]];
 		[_availableFormats addObject:[NSDictionary dictionaryWithObjects:[NSArray arrayWithObjects:NSLocalizedStringFromTable(@"MP3", @"General", @""), NSLocalizedStringFromTable(@"Built-In", @"General", @""), [NSNumber numberWithInt:kComponentMP3], nil] forKeys:[NSArray arrayWithObjects:@"name", @"source", @"component", nil]]];
@@ -213,7 +211,6 @@
 			// Lossless/hybrid compressors
 			case kComponentFLAC:			defaultSettings = [FLACSettingsSheet defaultSettings];				break;
 			case kComponentOggFLAC:			defaultSettings = [FLACSettingsSheet defaultSettings];				break;
-			case kComponentMonkeysAudio:	defaultSettings = [MonkeysAudioSettingsSheet defaultSettings];		break;
 			case kComponentWavPack:			defaultSettings = [WavPackSettingsSheet defaultSettings];			break;
 				
 			// Lossy encoders
@@ -263,7 +260,6 @@
 
 		case kComponentFLAC:			settingsSheetClass = [FLACSettingsSheet class];				break;
 		case kComponentOggFLAC:			settingsSheetClass = [FLACSettingsSheet class];				break;
-		case kComponentMonkeysAudio:	settingsSheetClass = [MonkeysAudioSettingsSheet class];		break;
 		case kComponentWavPack:			settingsSheetClass = [WavPackSettingsSheet class];			break;
 
 		case kComponentOggVorbis:		settingsSheetClass = [OggVorbisSettingsSheet class];		break;

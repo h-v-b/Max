@@ -17,7 +17,6 @@
 		326D252B12DE4CF800767B04 /* discid.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 326D252A12DE4CF800767B04 /* discid.framework */; };
 		326D252D12DE4CF800767B04 /* FLAC.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 326D252C12DE4CF800767B04 /* FLAC.framework */; };
 		326D252F12DE4CF800767B04 /* lame.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 326D252E12DE4CF800767B04 /* lame.framework */; };
-		326D253112DE4CF800767B04 /* mac.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 326D253012DE4CF800767B04 /* mac.framework */; };
 		326D253312DE4CF800767B04 /* mad.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 326D253212DE4CF800767B04 /* mad.framework */; };
 		326D253512DE4CF800767B04 /* mp4v2.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 326D253412DE4CF800767B04 /* mp4v2.framework */; };
 		326D253712DE4CF800767B04 /* mpcdec.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 326D253612DE4CF800767B04 /* mpcdec.framework */; };
@@ -33,7 +32,6 @@
 		326D256C12DE4D0500767B04 /* discid.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = 326D252A12DE4CF800767B04 /* discid.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		326D256D12DE4D0500767B04 /* FLAC.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = 326D252C12DE4CF800767B04 /* FLAC.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		326D256E12DE4D0500767B04 /* lame.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = 326D252E12DE4CF800767B04 /* lame.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
-		326D256F12DE4D0500767B04 /* mac.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = 326D253012DE4CF800767B04 /* mac.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		326D257012DE4D0500767B04 /* mad.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = 326D253212DE4CF800767B04 /* mad.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		326D257112DE4D0500767B04 /* mp4v2.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = 326D253412DE4CF800767B04 /* mp4v2.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 		326D257212DE4D0500767B04 /* mpcdec.framework in Copy Frameworks */ = {isa = PBXBuildFile; fileRef = 326D253612DE4CF800767B04 /* mpcdec.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
@@ -65,7 +63,6 @@
 		32C614F012E80CB800F714C9 /* LibsndfileSettingsSheet.xib in Resources */ = {isa = PBXBuildFile; fileRef = 32C614C212E80CB800F714C9 /* LibsndfileSettingsSheet.xib */; };
 		32C614F112E80CB800F714C9 /* Log.xib in Resources */ = {isa = PBXBuildFile; fileRef = 32C614C412E80CB800F714C9 /* Log.xib */; };
 		32C614F212E80CB800F714C9 /* MainMenu.xib in Resources */ = {isa = PBXBuildFile; fileRef = 32C614C612E80CB800F714C9 /* MainMenu.xib */; };
-		32C614F312E80CB800F714C9 /* MonkeysAudioSettingsSheet.xib in Resources */ = {isa = PBXBuildFile; fileRef = 32C614C812E80CB800F714C9 /* MonkeysAudioSettingsSheet.xib */; };
 		32C614F412E80CB800F714C9 /* MP3SettingsSheet.xib in Resources */ = {isa = PBXBuildFile; fileRef = 32C614CA12E80CB800F714C9 /* MP3SettingsSheet.xib */; };
 		32C614F512E80CB800F714C9 /* MusicBrainzMatchSheet.xib in Resources */ = {isa = PBXBuildFile; fileRef = 32C614CC12E80CB800F714C9 /* MusicBrainzMatchSheet.xib */; };
 		32C614F712E80CB800F714C9 /* OggSpeexSettingsSheet.xib in Resources */ = {isa = PBXBuildFile; fileRef = 32C614D012E80CB800F714C9 /* OggSpeexSettingsSheet.xib */; };
@@ -98,7 +95,6 @@
 		8C37D3F80B3ABF0F00C5F85A /* FileConversion.strings in Resources */ = {isa = PBXBuildFile; fileRef = 8C37D3F60B3ABF0F00C5F85A /* FileConversion.strings */; };
 		8C397B920CC1D997004EFC92 /* CircularBuffer.m in Sources */ = {isa = PBXBuildFile; fileRef = 8CFA4B2F0ABDE11800C5AE9F /* CircularBuffer.m */; };
 		8C397B930CC1D99B004EFC92 /* LibsndfileDecoder.m in Sources */ = {isa = PBXBuildFile; fileRef = 8CFA4B390ABDE11800C5AE9F /* LibsndfileDecoder.m */; };
-		8C397B940CC1D99C004EFC92 /* MonkeysAudioDecoder.mm in Sources */ = {isa = PBXBuildFile; fileRef = 8CFA4B3B0ABDE11800C5AE9F /* MonkeysAudioDecoder.mm */; };
 		8C397B950CC1D99D004EFC92 /* MusepackDecoder.m in Sources */ = {isa = PBXBuildFile; fileRef = 8CFA4B3D0ABDE11800C5AE9F /* MusepackDecoder.m */; };
 		8C397B960CC1D99E004EFC92 /* OggFLACDecoder.m in Sources */ = {isa = PBXBuildFile; fileRef = 8CFA4B3F0ABDE11800C5AE9F /* OggFLACDecoder.m */; };
 		8C397B970CC1D99F004EFC92 /* OggSpeexDecoder.m in Sources */ = {isa = PBXBuildFile; fileRef = 8CFA4B410ABDE11800C5AE9F /* OggSpeexDecoder.m */; };
@@ -170,7 +166,6 @@
 		8C89C64B0A069E5000359E67 /* TaggingPreferencesController.m in Sources */ = {isa = PBXBuildFile; fileRef = 8C89C63B0A069E5000359E67 /* TaggingPreferencesController.m */; };
 		8C89CA750A06F7B200359E67 /* EncoderSettingsSheet.m in Sources */ = {isa = PBXBuildFile; fileRef = 8C89CA6F0A06F7B200359E67 /* EncoderSettingsSheet.m */; };
 		8C89CA770A06F7B200359E67 /* FLACSettingsSheet.m in Sources */ = {isa = PBXBuildFile; fileRef = 8C89CA710A06F7B200359E67 /* FLACSettingsSheet.m */; };
-		8C89CA790A06F7B200359E67 /* MonkeysAudioSettingsSheet.m in Sources */ = {isa = PBXBuildFile; fileRef = 8C89CA730A06F7B200359E67 /* MonkeysAudioSettingsSheet.m */; };
 		8C89CA880A06F7FD00359E67 /* LibsndfileSettingsSheet.m in Sources */ = {isa = PBXBuildFile; fileRef = 8C89CA860A06F7FD00359E67 /* LibsndfileSettingsSheet.m */; };
 		8C89CB8F0A07180300359E67 /* CoreAudioSettingsSheet.m in Sources */ = {isa = PBXBuildFile; fileRef = 8C89CB8D0A07180300359E67 /* CoreAudioSettingsSheet.m */; };
 		8C89CF860A07521E00359E67 /* WavPackSettingsSheet.m in Sources */ = {isa = PBXBuildFile; fileRef = 8C89CF840A07521E00359E67 /* WavPackSettingsSheet.m */; };
@@ -201,11 +196,9 @@
 		8CABDD990ABE654C00905814 /* OggVorbisEncoderTask.mm in Sources */ = {isa = PBXBuildFile; fileRef = 8C9450F00A12E3FC00C8DCAE /* OggVorbisEncoderTask.mm */; };
 		8CABDDC80ABE664100905814 /* OggFLACEncoderTask.mm in Sources */ = {isa = PBXBuildFile; fileRef = 8C9450EE0A12E3FC00C8DCAE /* OggFLACEncoderTask.mm */; };
 		8CABDE0D0ABE671D00905814 /* WavPackEncoderTask.m in Sources */ = {isa = PBXBuildFile; fileRef = 8C9450F40A12E3FC00C8DCAE /* WavPackEncoderTask.m */; };
-		8CABDE6C0ABE691400905814 /* MonkeysAudioEncoderTask.mm in Sources */ = {isa = PBXBuildFile; fileRef = 8C9450EA0A12E3FC00C8DCAE /* MonkeysAudioEncoderTask.mm */; };
 		8CABDE920ABE6A0600905814 /* OggSpeexSettingsSheet.m in Sources */ = {isa = PBXBuildFile; fileRef = 8CABDE900ABE6A0600905814 /* OggSpeexSettingsSheet.m */; };
 		8CABDF100ABE6E3B00905814 /* OggFLACEncoder.m in Sources */ = {isa = PBXBuildFile; fileRef = 8C53FF020A05CB8E00890518 /* OggFLACEncoder.m */; };
 		8CABDF550ABE703900905814 /* OggVorbisEncoder.m in Sources */ = {isa = PBXBuildFile; fileRef = 8C53FF040A05CB8E00890518 /* OggVorbisEncoder.m */; };
-		8CABDF7E0ABE71F700905814 /* MonkeysAudioEncoder.mm in Sources */ = {isa = PBXBuildFile; fileRef = 8C53FEFE0A05CB8E00890518 /* MonkeysAudioEncoder.mm */; };
 		8CABDF9D0ABE731B00905814 /* WavPackEncoder.m in Sources */ = {isa = PBXBuildFile; fileRef = 8C53FF080A05CB8E00890518 /* WavPackEncoder.m */; };
 		8CABDFB70ABE751100905814 /* OggSpeexEncoder.m in Sources */ = {isa = PBXBuildFile; fileRef = 8CABDED20ABE6AF900905814 /* OggSpeexEncoder.m */; };
 		8CABDFC70ABE768100905814 /* LibsndfileEncoder.m in Sources */ = {isa = PBXBuildFile; fileRef = 8C53FEFC0A05CB8E00890518 /* LibsndfileEncoder.m */; };
@@ -230,7 +223,6 @@
 		8CEA8CF80942939800207809 /* DiskArbitration.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8CEA8CF00942939800207809 /* DiskArbitration.framework */; };
 		8CEDBFFF094B8ECE0023DD01 /* AudioToolbox.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8C5568DC0948A4CF00F45C7E /* AudioToolbox.framework */; };
 		8CF0E8C60B0C21570018F871 /* ImageAndTextCell.m in Sources */ = {isa = PBXBuildFile; fileRef = 8CF0E8C40B0C21570018F871 /* ImageAndTextCell.m */; };
-		8CF2B1310A0DC0E5008738E4 /* MonkeysAudio.png in Resources */ = {isa = PBXBuildFile; fileRef = 8CF2B1300A0DC0E5008738E4 /* MonkeysAudio.png */; };
 		8CF2B1380A0DC15F008738E4 /* LAME.png in Resources */ = {isa = PBXBuildFile; fileRef = 8CF2B1370A0DC15F008738E4 /* LAME.png */; };
 		8CFA4B490ABDE11900C5AE9F /* CoreAudioDecoder.m in Sources */ = {isa = PBXBuildFile; fileRef = 8CFA4B310ABDE11800C5AE9F /* CoreAudioDecoder.m */; };
 		8CFA4B4B0ABDE11900C5AE9F /* Decoder.m in Sources */ = {isa = PBXBuildFile; fileRef = 8CFA4B330ABDE11800C5AE9F /* Decoder.m */; };
@@ -251,7 +243,6 @@
 				326D256C12DE4D0500767B04 /* discid.framework in Copy Frameworks */,
 				326D256D12DE4D0500767B04 /* FLAC.framework in Copy Frameworks */,
 				326D256E12DE4D0500767B04 /* lame.framework in Copy Frameworks */,
-				326D256F12DE4D0500767B04 /* mac.framework in Copy Frameworks */,
 				326D257012DE4D0500767B04 /* mad.framework in Copy Frameworks */,
 				326D257112DE4D0500767B04 /* mp4v2.framework in Copy Frameworks */,
 				326D257212DE4D0500767B04 /* mpcdec.framework in Copy Frameworks */,
@@ -298,7 +289,6 @@
 		326D252A12DE4CF800767B04 /* discid.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = discid.framework; path = Frameworks/discid.framework; sourceTree = "<group>"; };
 		326D252C12DE4CF800767B04 /* FLAC.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = FLAC.framework; path = Frameworks/FLAC.framework; sourceTree = "<group>"; };
 		326D252E12DE4CF800767B04 /* lame.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = lame.framework; path = Frameworks/lame.framework; sourceTree = "<group>"; };
-		326D253012DE4CF800767B04 /* mac.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = mac.framework; path = Frameworks/mac.framework; sourceTree = "<group>"; };
 		326D253212DE4CF800767B04 /* mad.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = mad.framework; path = Frameworks/mad.framework; sourceTree = "<group>"; };
 		326D253412DE4CF800767B04 /* mp4v2.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = mp4v2.framework; path = Frameworks/mp4v2.framework; sourceTree = "<group>"; };
 		326D253612DE4CF800767B04 /* mpcdec.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = mpcdec.framework; path = Frameworks/mpcdec.framework; sourceTree = "<group>"; };
@@ -333,7 +323,6 @@
 		32C614C312E80CB800F714C9 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = en; path = en.lproj/LibsndfileSettingsSheet.xib; sourceTree = "<group>"; };
 		32C614C512E80CB800F714C9 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = en; path = en.lproj/Log.xib; sourceTree = "<group>"; };
 		32C614C712E80CB800F714C9 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = en; path = en.lproj/MainMenu.xib; sourceTree = "<group>"; };
-		32C614C912E80CB800F714C9 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = en; path = en.lproj/MonkeysAudioSettingsSheet.xib; sourceTree = "<group>"; };
 		32C614CB12E80CB800F714C9 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = en; path = en.lproj/MP3SettingsSheet.xib; sourceTree = "<group>"; };
 		32C614CD12E80CB800F714C9 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = en; path = en.lproj/MusicBrainzMatchSheet.xib; sourceTree = "<group>"; };
 		32C614D112E80CB800F714C9 /* en */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = en; path = en.lproj/OggSpeexSettingsSheet.xib; sourceTree = "<group>"; };
@@ -361,7 +350,6 @@
 		32C6150F12E80CDE00F714C9 /* nl */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = nl; path = nl.lproj/LibsndfileSettingsSheet.xib; sourceTree = "<group>"; };
 		32C6151012E80CDE00F714C9 /* nl */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = nl; path = nl.lproj/Log.xib; sourceTree = "<group>"; };
 		32C6151112E80CDE00F714C9 /* nl */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = nl; path = nl.lproj/MainMenu.xib; sourceTree = "<group>"; };
-		32C6151212E80CDE00F714C9 /* nl */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = nl; path = nl.lproj/MonkeysAudioSettingsSheet.xib; sourceTree = "<group>"; };
 		32C6151312E80CDE00F714C9 /* nl */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = nl; path = nl.lproj/MP3SettingsSheet.xib; sourceTree = "<group>"; };
 		32C6151412E80CDE00F714C9 /* nl */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = nl; path = nl.lproj/MusicBrainzMatchSheet.xib; sourceTree = "<group>"; };
 		32C6151612E80CDE00F714C9 /* nl */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = nl; path = nl.lproj/OggSpeexSettingsSheet.xib; sourceTree = "<group>"; };
@@ -389,7 +377,6 @@
 		32C6152D12E80CF600F714C9 /* fr */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = fr; path = fr.lproj/LibsndfileSettingsSheet.xib; sourceTree = "<group>"; };
 		32C6152E12E80CF600F714C9 /* fr */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = fr; path = fr.lproj/Log.xib; sourceTree = "<group>"; };
 		32C6152F12E80CF600F714C9 /* fr */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = fr; path = fr.lproj/MainMenu.xib; sourceTree = "<group>"; };
-		32C6153012E80CF600F714C9 /* fr */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = fr; path = fr.lproj/MonkeysAudioSettingsSheet.xib; sourceTree = "<group>"; };
 		32C6153112E80CF600F714C9 /* fr */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = fr; path = fr.lproj/MP3SettingsSheet.xib; sourceTree = "<group>"; };
 		32C6153212E80CF600F714C9 /* fr */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = fr; path = fr.lproj/MusicBrainzMatchSheet.xib; sourceTree = "<group>"; };
 		32C6153412E80CF600F714C9 /* fr */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = fr; path = fr.lproj/OggSpeexSettingsSheet.xib; sourceTree = "<group>"; };
@@ -417,7 +404,6 @@
 		32C6154B12E80D0700F714C9 /* de */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = de; path = de.lproj/LibsndfileSettingsSheet.xib; sourceTree = "<group>"; };
 		32C6154C12E80D0700F714C9 /* de */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = de; path = de.lproj/Log.xib; sourceTree = "<group>"; };
 		32C6154D12E80D0700F714C9 /* de */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = de; path = de.lproj/MainMenu.xib; sourceTree = "<group>"; };
-		32C6154E12E80D0700F714C9 /* de */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = de; path = de.lproj/MonkeysAudioSettingsSheet.xib; sourceTree = "<group>"; };
 		32C6154F12E80D0700F714C9 /* de */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = de; path = de.lproj/MP3SettingsSheet.xib; sourceTree = "<group>"; };
 		32C6155012E80D0700F714C9 /* de */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = de; path = de.lproj/MusicBrainzMatchSheet.xib; sourceTree = "<group>"; };
 		32C6155212E80D0700F714C9 /* de */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = de; path = de.lproj/OggSpeexSettingsSheet.xib; sourceTree = "<group>"; };
@@ -445,7 +431,6 @@
 		32C6156912E80D1A00F714C9 /* it */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = it; path = it.lproj/LibsndfileSettingsSheet.xib; sourceTree = "<group>"; };
 		32C6156A12E80D1B00F714C9 /* it */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = it; path = it.lproj/Log.xib; sourceTree = "<group>"; };
 		32C6156B12E80D1B00F714C9 /* it */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = it; path = it.lproj/MainMenu.xib; sourceTree = "<group>"; };
-		32C6156C12E80D1B00F714C9 /* it */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = it; path = it.lproj/MonkeysAudioSettingsSheet.xib; sourceTree = "<group>"; };
 		32C6156E12E80D1B00F714C9 /* it */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = it; path = it.lproj/OggSpeexSettingsSheet.xib; sourceTree = "<group>"; };
 		32C6156F12E80D1B00F714C9 /* it */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = it; path = it.lproj/OggVorbisSettingsSheet.xib; sourceTree = "<group>"; };
 		32C6157012E80D1B00F714C9 /* it */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = it; path = it.lproj/Preferences.xib; sourceTree = "<group>"; };
@@ -469,7 +454,6 @@
 		32C6158312E80D3300F714C9 /* es */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = es; path = es.lproj/LibsndfileSettingsSheet.xib; sourceTree = "<group>"; };
 		32C6158412E80D3300F714C9 /* es */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = es; path = es.lproj/Log.xib; sourceTree = "<group>"; };
 		32C6158512E80D3300F714C9 /* es */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = es; path = es.lproj/MainMenu.xib; sourceTree = "<group>"; };
-		32C6158612E80D3300F714C9 /* es */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = es; path = es.lproj/MonkeysAudioSettingsSheet.xib; sourceTree = "<group>"; };
 		32C6158712E80D3300F714C9 /* es */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = es; path = es.lproj/MP3SettingsSheet.xib; sourceTree = "<group>"; };
 		32C6158812E80D3300F714C9 /* es */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = es; path = es.lproj/MusicBrainzMatchSheet.xib; sourceTree = "<group>"; };
 		32C6158A12E80D3300F714C9 /* es */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = es; path = es.lproj/OggSpeexSettingsSheet.xib; sourceTree = "<group>"; };
@@ -588,8 +572,6 @@
 		8C53FEFA0A05CB8E00890518 /* FLACEncoder.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = FLACEncoder.m; sourceTree = "<group>"; };
 		8C53FEFB0A05CB8E00890518 /* LibsndfileEncoder.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = LibsndfileEncoder.h; sourceTree = "<group>"; };
 		8C53FEFC0A05CB8E00890518 /* LibsndfileEncoder.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = LibsndfileEncoder.m; sourceTree = "<group>"; };
-		8C53FEFD0A05CB8E00890518 /* MonkeysAudioEncoder.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = MonkeysAudioEncoder.h; sourceTree = "<group>"; };
-		8C53FEFE0A05CB8E00890518 /* MonkeysAudioEncoder.mm */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.objcpp; path = MonkeysAudioEncoder.mm; sourceTree = "<group>"; };
 		8C53FF010A05CB8E00890518 /* OggFLACEncoder.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = OggFLACEncoder.h; sourceTree = "<group>"; };
 		8C53FF020A05CB8E00890518 /* OggFLACEncoder.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = OggFLACEncoder.m; sourceTree = "<group>"; };
 		8C53FF030A05CB8E00890518 /* OggVorbisEncoder.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = OggVorbisEncoder.h; sourceTree = "<group>"; };
@@ -659,8 +641,6 @@
 		8C89CA6F0A06F7B200359E67 /* EncoderSettingsSheet.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = EncoderSettingsSheet.m; sourceTree = "<group>"; };
 		8C89CA700A06F7B200359E67 /* FLACSettingsSheet.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = FLACSettingsSheet.h; sourceTree = "<group>"; };
 		8C89CA710A06F7B200359E67 /* FLACSettingsSheet.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = FLACSettingsSheet.m; sourceTree = "<group>"; };
-		8C89CA720A06F7B200359E67 /* MonkeysAudioSettingsSheet.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = MonkeysAudioSettingsSheet.h; sourceTree = "<group>"; };
-		8C89CA730A06F7B200359E67 /* MonkeysAudioSettingsSheet.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = MonkeysAudioSettingsSheet.m; sourceTree = "<group>"; };
 		8C89CA850A06F7FD00359E67 /* LibsndfileSettingsSheet.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LibsndfileSettingsSheet.h; sourceTree = "<group>"; };
 		8C89CA860A06F7FD00359E67 /* LibsndfileSettingsSheet.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LibsndfileSettingsSheet.m; sourceTree = "<group>"; };
 		8C89CB8C0A07180300359E67 /* CoreAudioSettingsSheet.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CoreAudioSettingsSheet.h; sourceTree = "<group>"; };
@@ -678,8 +658,6 @@
 		8C9450E50A12E3FC00C8DCAE /* FLACEncoderTask.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = FLACEncoderTask.h; sourceTree = "<group>"; };
 		8C9450E60A12E3FC00C8DCAE /* FLACEncoderTask.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; path = FLACEncoderTask.m; sourceTree = "<group>"; };
 		8C9450E70A12E3FC00C8DCAE /* LibsndfileEncoderTask.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = LibsndfileEncoderTask.h; sourceTree = "<group>"; };
-		8C9450E90A12E3FC00C8DCAE /* MonkeysAudioEncoderTask.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = MonkeysAudioEncoderTask.h; sourceTree = "<group>"; };
-		8C9450EA0A12E3FC00C8DCAE /* MonkeysAudioEncoderTask.mm */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.objcpp; path = MonkeysAudioEncoderTask.mm; sourceTree = "<group>"; };
 		8C9450ED0A12E3FC00C8DCAE /* OggFLACEncoderTask.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = OggFLACEncoderTask.h; sourceTree = "<group>"; };
 		8C9450EE0A12E3FC00C8DCAE /* OggFLACEncoderTask.mm */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.objcpp; path = OggFLACEncoderTask.mm; sourceTree = "<group>"; };
 		8C9450EF0A12E3FC00C8DCAE /* OggVorbisEncoderTask.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; path = OggVorbisEncoderTask.h; sourceTree = "<group>"; };
@@ -773,7 +751,6 @@
 		8CF0E8C30B0C21570018F871 /* ImageAndTextCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ImageAndTextCell.h; sourceTree = "<group>"; };
 		8CF0E8C40B0C21570018F871 /* ImageAndTextCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ImageAndTextCell.m; sourceTree = "<group>"; };
 		8CF1EF7A09668A8B0058BE92 /* AudioUnit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AudioUnit.framework; path = /System/Library/Frameworks/AudioUnit.framework; sourceTree = "<absolute>"; };
-		8CF2B1300A0DC0E5008738E4 /* MonkeysAudio.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = MonkeysAudio.png; sourceTree = "<group>"; };
 		8CF2B1370A0DC15F008738E4 /* LAME.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = LAME.png; sourceTree = "<group>"; };
 		8CFA4B2E0ABDE11800C5AE9F /* CircularBuffer.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = CircularBuffer.h; path = Decoders/CircularBuffer.h; sourceTree = "<group>"; };
 		8CFA4B2F0ABDE11800C5AE9F /* CircularBuffer.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; name = CircularBuffer.m; path = Decoders/CircularBuffer.m; sourceTree = "<group>"; };
@@ -785,8 +762,6 @@
 		8CFA4B370ABDE11800C5AE9F /* FLACDecoder.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; name = FLACDecoder.m; path = Decoders/FLACDecoder.m; sourceTree = "<group>"; };
 		8CFA4B380ABDE11800C5AE9F /* LibsndfileDecoder.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = LibsndfileDecoder.h; path = Decoders/LibsndfileDecoder.h; sourceTree = "<group>"; };
 		8CFA4B390ABDE11800C5AE9F /* LibsndfileDecoder.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; name = LibsndfileDecoder.m; path = Decoders/LibsndfileDecoder.m; sourceTree = "<group>"; };
-		8CFA4B3A0ABDE11800C5AE9F /* MonkeysAudioDecoder.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = MonkeysAudioDecoder.h; path = Decoders/MonkeysAudioDecoder.h; sourceTree = "<group>"; };
-		8CFA4B3B0ABDE11800C5AE9F /* MonkeysAudioDecoder.mm */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.cpp.objcpp; name = MonkeysAudioDecoder.mm; path = Decoders/MonkeysAudioDecoder.mm; sourceTree = "<group>"; };
 		8CFA4B3C0ABDE11800C5AE9F /* MusepackDecoder.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = MusepackDecoder.h; path = Decoders/MusepackDecoder.h; sourceTree = "<group>"; };
 		8CFA4B3D0ABDE11800C5AE9F /* MusepackDecoder.m */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.objc; name = MusepackDecoder.m; path = Decoders/MusepackDecoder.m; sourceTree = "<group>"; };
 		8CFA4B3E0ABDE11800C5AE9F /* OggFLACDecoder.h */ = {isa = PBXFileReference; fileEncoding = 30; lastKnownFileType = sourcecode.c.h; name = OggFLACDecoder.h; path = Decoders/OggFLACDecoder.h; sourceTree = "<group>"; };
@@ -820,7 +795,6 @@
 				326D252B12DE4CF800767B04 /* discid.framework in Frameworks */,
 				326D252D12DE4CF800767B04 /* FLAC.framework in Frameworks */,
 				326D252F12DE4CF800767B04 /* lame.framework in Frameworks */,
-				326D253112DE4CF800767B04 /* mac.framework in Frameworks */,
 				326D253312DE4CF800767B04 /* mad.framework in Frameworks */,
 				326D253512DE4CF800767B04 /* mp4v2.framework in Frameworks */,
 				326D253712DE4CF800767B04 /* mpcdec.framework in Frameworks */,
@@ -934,7 +908,6 @@
 				32C614C212E80CB800F714C9 /* LibsndfileSettingsSheet.xib */,
 				32C614C412E80CB800F714C9 /* Log.xib */,
 				32C614C612E80CB800F714C9 /* MainMenu.xib */,
-				32C614C812E80CB800F714C9 /* MonkeysAudioSettingsSheet.xib */,
 				32C614CA12E80CB800F714C9 /* MP3SettingsSheet.xib */,
 				32C614CC12E80CB800F714C9 /* MusicBrainzMatchSheet.xib */,
 				32C614D012E80CB800F714C9 /* OggSpeexSettingsSheet.xib */,
@@ -1043,7 +1016,6 @@
 				8CA9C18A0AD303C1000EF903 /* MusicBrainz.png */,
 				8CD25ED40AAD122C0037F33A /* Speex.png */,
 				8CF2B1370A0DC15F008738E4 /* LAME.png */,
-				8CF2B1300A0DC0E5008738E4 /* MonkeysAudio.png */,
 				8C5303790A05E8C600890518 /* Remove_Pressed.png */,
 				8C53037A0A05E8C600890518 /* Remove.png */,
 				8C5303750A05E8BB00890518 /* Add_Pressed.png */,
@@ -1133,8 +1105,6 @@
 				8C53FEFA0A05CB8E00890518 /* FLACEncoder.m */,
 				8C53FEFB0A05CB8E00890518 /* LibsndfileEncoder.h */,
 				8C53FEFC0A05CB8E00890518 /* LibsndfileEncoder.m */,
-				8C53FEFD0A05CB8E00890518 /* MonkeysAudioEncoder.h */,
-				8C53FEFE0A05CB8E00890518 /* MonkeysAudioEncoder.mm */,
 				8CD015C80ADAA5BD00216B29 /* MP3Encoder.h */,
 				8CD015C90ADAA5BD00216B29 /* MP3Encoder.m */,
 				8C53FF010A05CB8E00890518 /* OggFLACEncoder.h */,
@@ -1253,8 +1223,6 @@
 				8C89CA710A06F7B200359E67 /* FLACSettingsSheet.m */,
 				8C89CA850A06F7FD00359E67 /* LibsndfileSettingsSheet.h */,
 				8C89CA860A06F7FD00359E67 /* LibsndfileSettingsSheet.m */,
-				8C89CA720A06F7B200359E67 /* MonkeysAudioSettingsSheet.h */,
-				8C89CA730A06F7B200359E67 /* MonkeysAudioSettingsSheet.m */,
 				8C89D0610A075EF500359E67 /* MP3SettingsSheet.h */,
 				8C89D0620A075EF500359E67 /* MP3SettingsSheet.m */,
 				8CABDE8F0ABE6A0600905814 /* OggSpeexSettingsSheet.h */,
@@ -1280,8 +1248,6 @@
 				8C9450E60A12E3FC00C8DCAE /* FLACEncoderTask.m */,
 				8C9450E70A12E3FC00C8DCAE /* LibsndfileEncoderTask.h */,
 				32A145201046DD100020238F /* LibsndfileEncoderTask.mm */,
-				8C9450E90A12E3FC00C8DCAE /* MonkeysAudioEncoderTask.h */,
-				8C9450EA0A12E3FC00C8DCAE /* MonkeysAudioEncoderTask.mm */,
 				8CD015E80ADAA67A00216B29 /* MP3EncoderTask.h */,
 				8CD015E90ADAA67A00216B29 /* MP3EncoderTask.mm */,
 				8C9450ED0A12E3FC00C8DCAE /* OggFLACEncoderTask.h */,
@@ -1376,7 +1342,6 @@
 				326D252A12DE4CF800767B04 /* discid.framework */,
 				326D252C12DE4CF800767B04 /* FLAC.framework */,
 				326D252E12DE4CF800767B04 /* lame.framework */,
-				326D253012DE4CF800767B04 /* mac.framework */,
 				326D253212DE4CF800767B04 /* mad.framework */,
 				326D253412DE4CF800767B04 /* mp4v2.framework */,
 				326D253612DE4CF800767B04 /* mpcdec.framework */,
@@ -1405,8 +1370,6 @@
 				8CFA4B370ABDE11800C5AE9F /* FLACDecoder.m */,
 				8CFA4B380ABDE11800C5AE9F /* LibsndfileDecoder.h */,
 				8CFA4B390ABDE11800C5AE9F /* LibsndfileDecoder.m */,
-				8CFA4B3A0ABDE11800C5AE9F /* MonkeysAudioDecoder.h */,
-				8CFA4B3B0ABDE11800C5AE9F /* MonkeysAudioDecoder.mm */,
 				8C2682FD0CE95B8D00EF1929 /* MPEGDecoder.h */,
 				8C2682FE0CE95B8D00EF1929 /* MPEGDecoder.m */,
 				8CFA4B3C0ABDE11800C5AE9F /* MusepackDecoder.h */,
@@ -1523,7 +1486,6 @@
 				8C0883630A092EA500CAC5D0 /* ApplicationControllerDefaults.plist in Resources */,
 				8C0883680A092EA500CAC5D0 /* MediaControllerDefaults.plist in Resources */,
 				8C0883690A092EA500CAC5D0 /* ParanoiaDefaults.plist in Resources */,
-				8CF2B1310A0DC0E5008738E4 /* MonkeysAudio.png in Resources */,
 				8CF2B1380A0DC15F008738E4 /* LAME.png in Resources */,
 				8CA73F2E0A0FE45C00B12829 /* Cuesheet.icns in Resources */,
 				8CA73F4B0A0FE6F300B12829 /* ComparisonRipperDefaults.plist in Resources */,
@@ -1555,7 +1517,6 @@
 				32C614F012E80CB800F714C9 /* LibsndfileSettingsSheet.xib in Resources */,
 				32C614F112E80CB800F714C9 /* Log.xib in Resources */,
 				32C614F212E80CB800F714C9 /* MainMenu.xib in Resources */,
-				32C614F312E80CB800F714C9 /* MonkeysAudioSettingsSheet.xib in Resources */,
 				32C614F412E80CB800F714C9 /* MP3SettingsSheet.xib in Resources */,
 				32C614F512E80CB800F714C9 /* MusicBrainzMatchSheet.xib in Resources */,
 				32C614F712E80CB800F714C9 /* OggSpeexSettingsSheet.xib in Resources */,
@@ -1616,7 +1577,6 @@
 				8C89C64B0A069E5000359E67 /* TaggingPreferencesController.m in Sources */,
 				8C89CA750A06F7B200359E67 /* EncoderSettingsSheet.m in Sources */,
 				8C89CA770A06F7B200359E67 /* FLACSettingsSheet.m in Sources */,
-				8C89CA790A06F7B200359E67 /* MonkeysAudioSettingsSheet.m in Sources */,
 				8C89CA880A06F7FD00359E67 /* LibsndfileSettingsSheet.m in Sources */,
 				8C89CB8F0A07180300359E67 /* CoreAudioSettingsSheet.m in Sources */,
 				8C89CF860A07521E00359E67 /* WavPackSettingsSheet.m in Sources */,
@@ -1646,11 +1606,9 @@
 				8CABDD990ABE654C00905814 /* OggVorbisEncoderTask.mm in Sources */,
 				8CABDDC80ABE664100905814 /* OggFLACEncoderTask.mm in Sources */,
 				8CABDE0D0ABE671D00905814 /* WavPackEncoderTask.m in Sources */,
-				8CABDE6C0ABE691400905814 /* MonkeysAudioEncoderTask.mm in Sources */,
 				8CABDE920ABE6A0600905814 /* OggSpeexSettingsSheet.m in Sources */,
 				8CABDF100ABE6E3B00905814 /* OggFLACEncoder.m in Sources */,
 				8CABDF550ABE703900905814 /* OggVorbisEncoder.m in Sources */,
-				8CABDF7E0ABE71F700905814 /* MonkeysAudioEncoder.mm in Sources */,
 				8CABDF9D0ABE731B00905814 /* WavPackEncoder.m in Sources */,
 				8CABDFB70ABE751100905814 /* OggSpeexEncoder.m in Sources */,
 				8CABDFC70ABE768100905814 /* LibsndfileEncoder.m in Sources */,
@@ -1672,7 +1630,6 @@
 				8CE608D20C8ADCE900AEC125 /* FLACDecoder.m in Sources */,
 				8C397B920CC1D997004EFC92 /* CircularBuffer.m in Sources */,
 				8C397B930CC1D99B004EFC92 /* LibsndfileDecoder.m in Sources */,
-				8C397B940CC1D99C004EFC92 /* MonkeysAudioDecoder.mm in Sources */,
 				8C397B950CC1D99D004EFC92 /* MusepackDecoder.m in Sources */,
 				8C397B960CC1D99E004EFC92 /* OggFLACDecoder.m in Sources */,
 				8C397B970CC1D99F004EFC92 /* OggSpeexDecoder.m in Sources */,
@@ -1926,19 +1883,6 @@
 				32C6158512E80D3300F714C9 /* es */,
 			);
 			name = MainMenu.xib;
-			sourceTree = "<group>";
-		};
-		32C614C812E80CB800F714C9 /* MonkeysAudioSettingsSheet.xib */ = {
-			isa = PBXVariantGroup;
-			children = (
-				32C614C912E80CB800F714C9 /* en */,
-				32C6151212E80CDE00F714C9 /* nl */,
-				32C6153012E80CF600F714C9 /* fr */,
-				32C6154E12E80D0700F714C9 /* de */,
-				32C6156C12E80D1B00F714C9 /* it */,
-				32C6158612E80D3300F714C9 /* es */,
-			);
-			name = MonkeysAudioSettingsSheet.xib;
 			sourceTree = "<group>";
 		};
 		32C614CA12E80CB800F714C9 /* MP3SettingsSheet.xib */ = {

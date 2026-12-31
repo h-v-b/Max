@@ -38,9 +38,6 @@
 
 #include <mp4v2/mp4v2.h>						// MP4FileHandle
 
-#include <mac/All.h>
-#include <mac/MACLib.h>
-#include <mac/IAPETag.h>
 
 #include <wavpack/wavpack.h>
 
@@ -51,7 +48,6 @@
 + (AudioMetadata *)		metadataFromOggVorbisFile:(NSString *)filename;
 + (AudioMetadata *)		metadataFromOggFLACFile:(NSString *)filename;
 + (AudioMetadata *)		metadataFromOggSpeexFile:(NSString *)filename;
-+ (AudioMetadata *)		metadataFromMonkeysAudioFile:(NSString *)filename;
 + (AudioMetadata *)		metadataFromWavPackFile:(NSString *)filename;
 + (AudioMetadata *)		metadataFromMusepackFile:(NSString *)filename;
 + (AudioMetadata *)		metadataFromAIFFFile:(NSString *)filename;
@@ -62,7 +58,6 @@
 + (NSString *)			customizeFLACTag:(NSString *)tag;
 + (TagLib::String)		customizeOggVorbisTag:(NSString *)tag;
 + (TagLib::String)		customizeOggFLACTag:(NSString *)tag;
-+ (APE::str_utfn *)		customizeAPETag:(NSString *)tag;
 + (NSString *)			customizeWavPackTag:(NSString *)tag;
 @end
 
@@ -100,8 +95,6 @@
 	}
 	else if([extension isEqualToString:@"oggflac"])
 		return [self metadataFromOggFLACFile:filename];
-	else if([extension isEqualToString:@"ape"] || [extension isEqualToString:@"apl"] || [extension isEqualToString:@"mac"])
-		return [self metadataFromMonkeysAudioFile:filename];
 	else if([extension isEqualToString:@"wv"])
 		return [self metadataFromWavPackFile:filename];
 	else if([extension isEqualToString:@"mpc"])
@@ -1237,130 +1230,6 @@
 	return [result autorelease];
 }
 
-+ (AudioMetadata *) metadataFromMonkeysAudioFile:(NSString *)filename
-{
-	AudioMetadata					*result					= [[AudioMetadata alloc] init];
-	APE::str_utfn					*chars					= NULL;
-	APE::str_utfn					*tagName				= NULL;
-	APE::IAPETag					*f						= NULL;
-	APE::IAPETagField				*tag					= NULL;
-	
-	@try {
-		chars = GetUTFNFromUTF8((const APE::str_utf8 *)[filename fileSystemRepresentation]);
-		NSAssert(NULL != chars, NSLocalizedStringFromTable(@"Unable to allocate memory.", @"Exceptions", @""));
-
-		f = CreateIAPETagFromFilename(chars);
-		NSAssert(NULL != f, NSLocalizedStringFromTable(@"Unable to allocate memory.", @"Exceptions", @""));
-		
-		// Album title
-		tagName = [self customizeAPETag:@"ALBUM"];
-		tag = f->GetTagField(tagName);
-		if(NULL != tag && tag->GetIsUTF8Text())
-			[result setAlbumTitle:[NSString stringWithUTF8String:tag->GetFieldValue()]];
-		free(tagName);
-		
-		// Artist
-		tagName = [self customizeAPETag:@"ARTIST"];
-		tag = f->GetTagField(tagName);
-		if(NULL != tag && tag->GetIsUTF8Text())
-			[result setAlbumArtist:[NSString stringWithUTF8String:tag->GetFieldValue()]];
-		free(tagName);
-		
-		// Composer
-		tagName = [self customizeAPETag:@"COMPOSER"];
-		tag = f->GetTagField(tagName);
-		if(NULL != tag && tag->GetIsUTF8Text())
-			[result setAlbumComposer:[NSString stringWithUTF8String:tag->GetFieldValue()]];
-		free(tagName);
-		
-		// Genre
-		tagName = [self customizeAPETag:@"GENRE"];
-		tag = f->GetTagField(tagName);
-		if(NULL != tag && tag->GetIsUTF8Text())
-			[result setAlbumGenre:[NSString stringWithUTF8String:tag->GetFieldValue()]];
-		free(tagName);
-		
-		// Year
-		tagName = [self customizeAPETag:@"YEAR"];
-		tag = f->GetTagField(tagName);
-		if(NULL != tag && tag->GetIsUTF8Text())
-			[result setAlbumDate:[NSString stringWithUTF8String:tag->GetFieldValue()]];
-		free(tagName);
-		
-		// Comment
-		tagName = [self customizeAPETag:@"COMMENT"];
-		tag = f->GetTagField(tagName);
-		if(NULL != tag && tag->GetIsUTF8Text())
-			[result setAlbumComment:[NSString stringWithUTF8String:tag->GetFieldValue()]];
-		free(tagName);
-		
-		// Track title
-		tagName = [self customizeAPETag:@"TITLE"];
-		tag = f->GetTagField(tagName);
-		if(NULL != tag && tag->GetIsUTF8Text()) {
-			[result setTrackTitle:[NSString stringWithUTF8String:tag->GetFieldValue()]];
-		}
-		free(tagName);
-		
-		// Track number
-		tagName = [self customizeAPETag:@"TRACK"];
-		tag = f->GetTagField(tagName);
-		if(NULL != tag && tag->GetIsUTF8Text())
-			[result setTrackNumber:[NSNumber numberWithInt:[[NSString stringWithUTF8String:tag->GetFieldValue()] intValue]]];
-		free(tagName);
-		
-		// Track total
-		tagName = [self customizeAPETag:@"TRACKTOTAL"];
-		tag = f->GetTagField(tagName);
-		if(NULL != tag && tag->GetIsUTF8Text())
-			[result setTrackTotal:[NSNumber numberWithInt:[[NSString stringWithUTF8String:tag->GetFieldValue()] intValue]]];
-		free(tagName);
-		
-		// Disc number
-		tagName = [self customizeAPETag:@"DISCNUMBER"];
-		tag = f->GetTagField(tagName);
-		if(NULL != tag && tag->GetIsUTF8Text())
-			[result setDiscNumber:[NSNumber numberWithInt:[[NSString stringWithUTF8String:tag->GetFieldValue()] intValue]]];
-		free(tagName);
-		
-		// Discs in set
-		tagName = [self customizeAPETag:@"DISCTOTAL"];
-		tag = f->GetTagField(tagName);
-		if(NULL != tag && tag->GetIsUTF8Text())
-			[result setDiscTotal:[NSNumber numberWithInt:[[NSString stringWithUTF8String:tag->GetFieldValue()] intValue]]];
-		free(tagName);
-		
-		// Compilation
-		tagName = [self customizeAPETag:@"COMPILATION"];
-		tag = f->GetTagField(tagName);
-		if(NULL != tag && tag->GetIsUTF8Text())
-			[result setCompilation:[NSNumber numberWithBool:(BOOL)[[NSString stringWithUTF8String:tag->GetFieldValue()] intValue]]];
-		free(tagName);
-		
-		// ISRC
-		tagName = [self customizeAPETag:@"ISRC"];
-		tag = f->GetTagField(tagName);
-		if(NULL != tag && tag->GetIsUTF8Text())
-			[result setISRC:[NSString stringWithUTF8String:tag->GetFieldValue()]];
-		free(tagName);
-		
-		// MCN
-		tagName = [self customizeAPETag:@"MCN"];
-		tag = f->GetTagField(tagName);
-		if(NULL != tag && tag->GetIsUTF8Text())
-			[result setMCN:[NSString stringWithUTF8String:tag->GetFieldValue()]];
-		free(tagName);
-		
-	}
-	
-	@finally {
-		delete f;
-		free(chars);
-	}
-	
-	return [result autorelease];
-}
-
 + (AudioMetadata *) metadataFromWavPackFile:(NSString *)filename
 {
 	AudioMetadata					*result					= [[AudioMetadata alloc] init];
@@ -1949,18 +1818,6 @@
 	
 	customTag = [[NSUserDefaults standardUserDefaults] stringForKey:[NSString stringWithFormat:@"FLACTag_%@", tag]];
 	return (nil == customTag ? TagLib::String([tag UTF8String], TagLib::String::UTF8) : TagLib::String([customTag UTF8String], TagLib::String::UTF8));
-}
-
-+ (APE::str_utfn *) customizeAPETag:(NSString *)tag
-{
-	NSString		*customTag		= nil;
-	APE::str_utfn	*result			= NULL;
-	
-	customTag	= [[NSUserDefaults standardUserDefaults] stringForKey:[NSString stringWithFormat:@"APETag_%@", tag]];
-	result		= GetUTFNFromUTF8((const unsigned char *)[(nil == customTag ? tag : customTag) UTF8String]);
-	NSAssert(NULL != result, NSLocalizedStringFromTable(@"Unable to allocate memory.", @"Exceptions", @""));
-	
-	return result;
 }
 
 + (NSString *) customizeWavPackTag:(NSString *)tag

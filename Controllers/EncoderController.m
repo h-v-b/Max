@@ -23,7 +23,6 @@
 
 #import "CoreAudioEncoderTask.h"
 #import "FLACEncoderTask.h"
-#import "MonkeysAudioEncoderTask.h"
 #import "MP3EncoderTask.h"
 #import "OggFLACEncoderTask.h"
 #import "OggSpeexEncoderTask.h"
@@ -149,10 +148,6 @@ static EncoderController *sharedController = nil;
 				
 			case kComponentWavPack:
 				[self runEncoder:[WavPackEncoderTask class] taskInfo:taskInfo encoderSettings:[format objectForKey:@"settings"]];
-				break;
-				
-			case kComponentMonkeysAudio:
-				[self runEncoder:[MonkeysAudioEncoderTask class] taskInfo:taskInfo encoderSettings:[format objectForKey:@"settings"]];
 				break;
 				
 			case kComponentOggVorbis:
