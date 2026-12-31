@@ -21,8 +21,6 @@
 
 #include <mac/All.h>
 #include <mac/MACLib.h>
-#include <mac/IO.h>
-#include <mac/CharacterHelper.h>
 
 #define SELF_DECOMPRESSOR	(reinterpret_cast<APE::IAPEDecompress *>(_decompressor))
 
@@ -34,19 +32,19 @@
 		int result;
 		
 		// Setup converter
-		APE::str_utfn *chars = APE::CAPECharacterHelper::GetUTF16FromANSI([[self filename] fileSystemRepresentation]);
+		APE::str_utfn *chars = GetUTFNFromUTF8((const APE::str_utf8 *)[[self filename] fileSystemRepresentation]);
 		NSAssert(NULL != chars, NSLocalizedStringFromTable(@"Unable to allocate memory.", @"Exceptions", @""));
 		
-		_decompressor = (void *)CreateIAPEDecompress(chars, &result);
-		NSAssert(NULL != _decompressor && ERROR_SUCCESS == result, @"Unable to open the input file.");
+		_decompressor = (void *)CreateIAPEDecompress(chars, &result, true, false, false);
+		NSAssert(NULL != _decompressor && APE_ERROR_SUCCESS == result, @"Unable to open the input file.");
 		
 		// Setup input format descriptor
 		_pcmFormat.mFormatID			= kAudioFormatLinearPCM;
 		_pcmFormat.mFormatFlags			= kAudioFormatFlagIsSignedInteger | kAudioFormatFlagIsBigEndian | kAudioFormatFlagIsPacked;
 		
-		_pcmFormat.mSampleRate			= SELF_DECOMPRESSOR->GetInfo(APE::APE_INFO_SAMPLE_RATE);
-		_pcmFormat.mChannelsPerFrame	= (UInt32)SELF_DECOMPRESSOR->GetInfo(APE::APE_INFO_CHANNELS);
-		_pcmFormat.mBitsPerChannel		= (UInt32)SELF_DECOMPRESSOR->GetInfo(APE::APE_INFO_BITS_PER_SAMPLE);
+		_pcmFormat.mSampleRate			= SELF_DECOMPRESSOR->GetInfo(APE::IAPEDecompress::APE_INFO_SAMPLE_RATE);
+		_pcmFormat.mChannelsPerFrame	= (UInt32)SELF_DECOMPRESSOR->GetInfo(APE::IAPEDecompress::APE_INFO_CHANNELS);
+		_pcmFormat.mBitsPerChannel		= (UInt32)SELF_DECOMPRESSOR->GetInfo(APE::IAPEDecompress::APE_INFO_BITS_PER_SAMPLE);
 		
 		_pcmFormat.mBytesPerPacket		= (_pcmFormat.mBitsPerChannel / 8) * _pcmFormat.mChannelsPerFrame;
 		_pcmFormat.mFramesPerPacket		= 1;
@@ -66,7 +64,7 @@
 
 - (NSString *)		sourceFormatDescription			{ return [NSString stringWithFormat:@"%@, %u channels, %u Hz", NSLocalizedStringFromTable(@"Monkey's Audio", @"General", @""), [self pcmFormat].mChannelsPerFrame, (unsigned)[self pcmFormat].mSampleRate]; }
 
-- (SInt64)			totalFrames						{ return SELF_DECOMPRESSOR->GetInfo(APE::APE_DECOMPRESS_TOTAL_BLOCKS); }
+- (SInt64)			totalFrames						{ return SELF_DECOMPRESSOR->GetInfo(APE::IAPEDecompress::APE_DECOMPRESS_TOTAL_BLOCKS); }
 //- (SInt64)			currentFrame					{ return _myCurrentFrame; }
 
 - (BOOL)			supportsSeeking					{ return YES; }
@@ -76,28 +74,28 @@
 	NSParameterAssert(0 <= frame && frame < [self totalFrames]);
 
 	int result = SELF_DECOMPRESSOR->Seek(frame);
-	if(ERROR_SUCCESS == result)
+	if(APE_ERROR_SUCCESS == result)
 		_currentFrame = frame;
 	
-	return (ERROR_SUCCESS == result ? _currentFrame : -1);
+	return (APE_ERROR_SUCCESS == result ? _currentFrame : -1);
 }
 
 - (void) fillPCMBuffer
 {
 	CircularBuffer		*buffer				= [self pcmBuffer];
 	int					result;
-	APE::intn			blockSize;
-	APE::intn			samplesRead;
+	APE::int64			blockSize;
+	APE::int64			samplesRead;
 	void				*rawBuffer;
 
 	
-	blockSize	= SELF_DECOMPRESSOR->GetInfo(APE::APE_INFO_BLOCK_ALIGN);
+	blockSize	= SELF_DECOMPRESSOR->GetInfo(APE::IAPEDecompress::APE_INFO_BLOCK_ALIGN);
 	NSAssert(0 != blockSize, @"Unable to determine the Monkey's Audio block size.");
 
 	rawBuffer	= [buffer exposeBufferForWriting];
 	
-	result		= SELF_DECOMPRESSOR->GetData((char *)rawBuffer, [buffer freeSpaceAvailable] / blockSize, &samplesRead);
-	NSAssert(ERROR_SUCCESS == result, @"Monkey's Audio invalid checksum.");
+	result		= SELF_DECOMPRESSOR->GetData((unsigned char *)rawBuffer, [buffer freeSpaceAvailable] / blockSize, &samplesRead);
+	NSAssert(APE_ERROR_SUCCESS == result, @"Monkey's Audio invalid checksum.");
 
 	// Convert host-ordered data to big-endian
 #if __LITTLE_ENDIAN__

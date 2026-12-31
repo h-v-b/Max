@@ -5,16 +5,12 @@
 #
 # Usage: Scripts/build_frameworks.sh [work dir]
 #
-# Requires Xcode, Homebrew bash (for associative arrays) or bash >= 4, cmake, curl and git.
+# Requires Xcode, cmake, curl and git.
 # Most libraries are built with the Xcode projects from sbooth/AudioFrameworks; TagLib, mp4v2
 # and Monkey's Audio are built from newer API-compatible releases because the projects in
 # AudioFrameworks no longer match the sources they pin.
 
 set -euo pipefail
-
-if ((BASH_VERSINFO[0] < 4)); then
-	exec /opt/homebrew/bin/bash "$0" "$@"
-fi
 
 MAX_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 WORK="${1:-$MAX_DIR/build/frameworks}"
@@ -24,12 +20,13 @@ OUT="$WORK/out"
 REL="$OUT/Release"
 
 ARCH=arm64
-MIN_OS=11.0
+MIN_OS=12.0
 
 AUDIOFRAMEWORKS_COMMIT=b1d57b7
 TAGLIB_VERSION=1.13.1
 MP4V2_VERSION=2.1.3
-MAC_SDK_URL="https://web.archive.org/web/20200416194926id_/https://monkeysaudio.com/files/MAC_SDK_520.zip"
+MAC_SDK_URL="https://monkeysaudio.com/files/MAC_1374_SDK.zip"
+MAC_SDK_SHA256=f58a62e82105ce6488d95d9beb53e8f6dd89e51a94e573bb759641a175445ad1
 
 mkdir -p "$WORK" "$OUT/logs"
 
@@ -47,11 +44,25 @@ fetch_sources() {
 	sed -E -e 's/^FLAC_VERSION=.*/FLAC_VERSION="1.3.3"/' \
 	       -e 's/^LAME_VERSION=.*/LAME_VERSION="3.100"/' \
 	       -e 's/^SNDFILE_VERSION=.*/SNDFILE_VERSION="1.0.28"/' \
+	       -e 's|"http://|"https://|' \
 	       -e '/^clean$/,$d' "$AF/fetch_sources.sh" > "$WORK/fetch.sh"
 	cat >> "$WORK/fetch.sh" <<-'EOF'
 	fetch_flac_xz() {
 		curl -sL "https://downloads.xiph.org/releases/flac/flac-${FLAC_VERSION}.tar.xz" | tar -xJ -C flac
 		mv "flac/flac-${FLAC_VERSION}" flac/flac-src
+	}
+	# The original cuetools and WavPack tarballs are gone; use the upstream tags
+	fetch_cuetools() {
+		curl -fsL "https://github.com/svend/cuetools/archive/refs/tags/cuetools-${CUETOOLS_VERSION}.tar.gz" | tar -xz -C cuetools
+		mv "cuetools/cuetools-cuetools-${CUETOOLS_VERSION}" cuetools/cuetools-src
+		# The tag has no generated parsers, unlike the tarball
+		(cd cuetools/cuetools-src/src/lib && for x in cue toc; do
+			bison -d -o ${x}_parse.c ${x}_parse.y && flex -o${x}_scan.c ${x}_scan.l || exit 1
+		done)
+	}
+	fetch_wavpack() {
+		curl -fsL "https://github.com/dbry/WavPack/archive/refs/tags/${WAVPACK_VERSION}.tar.gz" | tar -xz -C wavpack
+		mv "wavpack/WavPack-${WAVPACK_VERSION}" wavpack/wavpack-src
 	}
 	fetch_cuetools; fetch_discid; fetch_flac_xz; fetch_lame; fetch_mad; fetch_musepack
 	fetch_ogg; fetch_sndfile; fetch_speex; fetch_vorbis; fetch_wavpack
@@ -62,7 +73,8 @@ fetch_sources() {
 	curl -sL "https://github.com/enzo1982/mp4v2/archive/refs/tags/v${MP4V2_VERSION}.tar.gz" | tar -xz -C "$WORK"
 
 	rm -rf "$WORK/mac-sdk" && mkdir -p "$WORK/mac-sdk"
-	curl -sL -o "$WORK/mac-sdk.zip" "$MAC_SDK_URL"
+	curl -fsL -o "$WORK/mac-sdk.zip" "$MAC_SDK_URL"
+	echo "$MAC_SDK_SHA256  $WORK/mac-sdk.zip" | shasum -a 256 -c -
 	tar -xf "$WORK/mac-sdk.zip" -C "$WORK/mac-sdk"
 }
 
@@ -88,35 +100,29 @@ patch_sources() {
 	# Vorbis: the project's ogg.framework reference is dangling, so link it explicitly
 	perl -pi -e 's/^(\t+)PRODUCT_NAME = vorbis;$/$1PRODUCT_NAME = vorbis;\n$1OTHER_LDFLAGS = "-framework ogg";/' \
 		"$AF/vorbis/vorbis.xcodeproj/project.pbxproj"
-
-	# Monkey's Audio: Obj-C BOOL is bool on arm64; the SDK typedef must match it for C++ mangling
-	local mac="$WORK/mac-sdk/Source/Shared"
-	perl -i -pe 's/\r\n/\n/' "$mac/All.h" "$mac/NoWindows.h"
-	grep -q '^#define PLATFORM_APPLE' "$mac/All.h" || \
-		perl -0pi -e 's/(\*{20,}\/\n)(#if !defined\(PLATFORM_WINDOWS\))/$1#define PLATFORM_APPLE\n$2/' "$mac/All.h"
-	perl -0pi -e 's|    typedef signed char BOOL;  // this is the way it.s defined in Obj-C|    #if defined(__OBJC_BOOL_IS_BOOL) && __OBJC_BOOL_IS_BOOL\n    typedef bool BOOL;         // Obj-C on arm64\n    #else\n    typedef signed char BOOL;  // this is the way it\x27s defined in Obj-C\n    #endif|' \
-		"$mac/NoWindows.h"
 }
 
 # ---------------------------------------------------------------------------
 # Builds
 # ---------------------------------------------------------------------------
 
-declare -A XCODE_TARGET=(
-	[ogg]=ogg.framework [flac]=Framework [vorbis]=vorbis.framework [speex]=speex.framework
-	[lame]=Framework [mad]=mad.framework [wavpack]=Framework [sndfile]=sndfile.framework
-	[musepack]=mpcdec.framework [shorten]=shorten.framework [cuetools]=cuetools.framework
-	[discid]=discid [cdparanoia]=cdparanoia.framework
-)
+xcode_target() {
+	case $1 in
+		flac|lame|wavpack) echo Framework ;;
+		musepack) echo mpcdec.framework ;;
+		discid) echo discid ;;
+		*) echo "$1.framework" ;;
+	esac
+}
 
 build_xcode() {
 	local lib=$1 extra=()
 	[[ $lib == flac ]] && extra=(OTHER_LDFLAGS="-framework ogg")
 	echo "Building $lib"
-	xcodebuild -project "$AF/$lib/$lib.xcodeproj" -target "${XCODE_TARGET[$lib]}" -configuration Release \
+	xcodebuild -project "$AF/$lib/$lib.xcodeproj" -target "$(xcode_target "$lib")" -configuration Release \
 		ARCHS=$ARCH ONLY_ACTIVE_ARCH=NO MACOSX_DEPLOYMENT_TARGET=$MIN_OS \
 		SYMROOT="$OUT" OBJROOT="$OUT/obj" CODE_SIGNING_ALLOWED=NO GCC_TREAT_WARNINGS_AS_ERRORS=NO \
-		"${extra[@]}" \
+		${extra[@]+"${extra[@]}"} \
 		OTHER_CFLAGS='$(inherited) -fcommon -Wno-error -Wno-parentheses -Wno-implicit-function-declaration -Wno-int-conversion -Wno-incompatible-function-pointer-types' \
 		FRAMEWORK_SEARCH_PATHS="$REL" > "$OUT/logs/$lib.log" 2>&1 \
 		|| { echo "  failed, see $OUT/logs/$lib.log"; exit 1; }
@@ -158,23 +164,6 @@ build_cmake() {
 	make_framework "$name" "$(find "$b/install/lib" -maxdepth 1 -name 'lib*.dylib' -type f | head -1)" "$b/install/include/$name"
 }
 
-build_mac() {
-	echo "Building mac"
-	local src="$WORK/mac-sdk/Source" hdr="$OUT/mac-headers" lib="$OUT/libmac.dylib"
-	xcrun clang++ -std=gnu++11 -O2 -arch $ARCH -mmacosx-version-min=$MIN_OS -dynamiclib -w \
-		-I"$src/Shared" -I"$src/MACLib" -I"$src/MACLib/Old" \
-		"$src"/MACLib/*.cpp "$src"/MACLib/Old/*.cpp \
-		"$src"/Shared/{CRC,CharacterHelper,CircleBuffer,GlobalFunctions,StdLibFileIO}.cpp \
-		-o "$lib" > "$OUT/logs/mac.log" 2>&1 || { echo "  failed, see $OUT/logs/mac.log"; exit 1; }
-	rm -rf "$hdr" && mkdir -p "$hdr"
-	for h in APECompress.h APEDecompress.h APETag.h All.h CRC.h CharacterHelper.h CircleBuffer.h \
-	         GlobalFunctions.h ID3Genres.h IO.h MACLib.h NoWindows.h RollBuffer.h SmartPtr.h \
-	         StdLibFileIO.h StdString.h Timer.h; do
-		cp "$(find "$src/Shared" "$src/MACLib" -maxdepth 1 -name "$h" | head -1)" "$hdr/"
-	done
-	make_framework mac "$lib" "$hdr"
-}
-
 fetch_sources
 patch_sources
 
@@ -184,7 +173,7 @@ done
 
 build_cmake taglib "$WORK/taglib-$TAGLIB_VERSION" -DBUILD_TESTING=OFF -DBUILD_EXAMPLES=OFF -DBUILD_BINDINGS=OFF -DWITH_ZLIB=OFF
 build_cmake mp4v2 "$WORK/mp4v2-$MP4V2_VERSION" -DBUILD_UTILS=OFF
-build_mac
+build_cmake mac "$WORK/mac-sdk" -DBUILD_UTIL=OFF
 
 # WavPack's ChunkHeader collides with CarbonCore's; the original Max framework renamed it too
 sed -i '' -E 's/\} ChunkHeader;/} WPChunkHeader;/' "$REL/wavpack.framework/Versions/A/Headers/wavpack.h"

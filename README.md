@@ -22,7 +22,7 @@ Max is free software released under the [GNU General Public License](http://www.
 
 # Requirements
 
-macOS 11 or greater on Apple silicon.
+macOS 12 or greater on Apple silicon.
 
 # Binaries
 

@@ -40,8 +40,7 @@
 
 #include <mac/All.h>
 #include <mac/MACLib.h>
-#include <mac/APETag.h>
-#include <mac/CharacterHelper.h>
+#include <mac/IAPETag.h>
 
 #include <wavpack/wavpack.h>
 
@@ -1243,14 +1242,14 @@
 	AudioMetadata					*result					= [[AudioMetadata alloc] init];
 	APE::str_utfn					*chars					= NULL;
 	APE::str_utfn					*tagName				= NULL;
-	APE::CAPETag					*f						= NULL;
-	APE::CAPETagField				*tag					= NULL;
+	APE::IAPETag					*f						= NULL;
+	APE::IAPETagField				*tag					= NULL;
 	
 	@try {
-		chars = APE::CAPECharacterHelper::GetUTF16FromANSI([filename fileSystemRepresentation]);
+		chars = GetUTFNFromUTF8((const APE::str_utf8 *)[filename fileSystemRepresentation]);
 		NSAssert(NULL != chars, NSLocalizedStringFromTable(@"Unable to allocate memory.", @"Exceptions", @""));
 
-		f = new APE::CAPETag(chars);
+		f = CreateIAPETagFromFilename(chars);
 		NSAssert(NULL != f, NSLocalizedStringFromTable(@"Unable to allocate memory.", @"Exceptions", @""));
 		
 		// Album title
@@ -1958,7 +1957,7 @@
 	APE::str_utfn	*result			= NULL;
 	
 	customTag	= [[NSUserDefaults standardUserDefaults] stringForKey:[NSString stringWithFormat:@"APETag_%@", tag]];
-	result		= APE::CAPECharacterHelper::GetUTF16FromUTF8((const unsigned char *)[(nil == customTag ? tag : customTag) UTF8String]);
+	result		= GetUTFNFromUTF8((const unsigned char *)[(nil == customTag ? tag : customTag) UTF8String]);
 	NSAssert(NULL != result, NSLocalizedStringFromTable(@"Unable to allocate memory.", @"Exceptions", @""));
 	
 	return result;

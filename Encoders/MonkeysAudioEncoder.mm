@@ -20,8 +20,6 @@
 
 #include <mac/All.h>
 #include <mac/MACLib.h>
-#include <mac/APECompress.h>
-#include <mac/CharacterHelper.h>
 
 #include <CoreAudio/CoreAudioTypes.h>
 #include <AudioToolbox/AudioFormat.h>
@@ -46,7 +44,7 @@
 - (id) init
 {	
 	if((self = [super init])) {
-		_compressionLevel	= COMPRESSION_LEVEL_NORMAL;
+		_compressionLevel	= APE_COMPRESSION_LEVEL_NORMAL;
 	}
 	
 	return self;
@@ -133,15 +131,15 @@
 		NSAssert(NULL != _compressor, NSLocalizedStringFromTable(@"Unable to create the Monkey's Audio compressor.", @"Exceptions", @""));
 						
 		// Setup compressor
-		chars = APE::CAPECharacterHelper::GetUTF16FromANSI([filename fileSystemRepresentation]);
+		chars = GetUTFNFromUTF8((const APE::str_utf8 *)[filename fileSystemRepresentation]);
 		NSAssert(NULL != chars, NSLocalizedStringFromTable(@"Unable to allocate memory.", @"Exceptions", @""));
 		
-		result = FillWaveFormatEx(&formatDesc, (int)[decoder pcmFormat].mSampleRate, [decoder pcmFormat].mBitsPerChannel, [decoder pcmFormat].mChannelsPerFrame);
-		NSAssert(ERROR_SUCCESS == result, NSLocalizedStringFromTable(@"Unable to initialize the Monkey's Audio compressor.", @"Exceptions", @""));
+		result = FillWaveFormatEx(&formatDesc, WAVE_FORMAT_PCM, (int)[decoder pcmFormat].mSampleRate, [decoder pcmFormat].mBitsPerChannel, [decoder pcmFormat].mChannelsPerFrame);
+		NSAssert(APE_ERROR_SUCCESS == result, NSLocalizedStringFromTable(@"Unable to initialize the Monkey's Audio compressor.", @"Exceptions", @""));
 		
 		// Start the compressor
-		result = _compressor->Start(chars, &formatDesc, totalFrames * [decoder pcmFormat].mBytesPerFrame, _compressionLevel, NULL, 0);
-		NSAssert(ERROR_SUCCESS == result, NSLocalizedStringFromTable(@"Unable to start the Monkey's Audio compressor.", @"Exceptions", @""));
+		result = _compressor->Start(chars, &formatDesc, false, totalFrames * [decoder pcmFormat].mBytesPerFrame, _compressionLevel, NULL, 0);
+		NSAssert(APE_ERROR_SUCCESS == result, NSLocalizedStringFromTable(@"Unable to start the Monkey's Audio compressor.", @"Exceptions", @""));
 		
 		// Iteratively get the PCM data and encode it
 		for(;;) {
@@ -227,12 +225,12 @@
 	
 	level = [[settings objectForKey:@"compressionLevel"] intValue];
 	switch(level) {
-		case MAC_COMPRESSION_LEVEL_FAST:		_compressionLevel = COMPRESSION_LEVEL_FAST;				break;
-		case MAC_COMPRESSION_LEVEL_NORMAL:		_compressionLevel = COMPRESSION_LEVEL_NORMAL;			break;
-		case MAC_COMPRESSION_LEVEL_HIGH:		_compressionLevel = COMPRESSION_LEVEL_HIGH;				break;
-		case MAC_COMPRESSION_LEVEL_EXTRA_HIGH:	_compressionLevel = COMPRESSION_LEVEL_EXTRA_HIGH;		break;
-		case MAC_COMPRESSION_LEVEL_INSANE:		_compressionLevel = COMPRESSION_LEVEL_INSANE;			break;
-		default:								_compressionLevel = COMPRESSION_LEVEL_NORMAL;			break;
+		case MAC_COMPRESSION_LEVEL_FAST:		_compressionLevel = APE_COMPRESSION_LEVEL_FAST;				break;
+		case MAC_COMPRESSION_LEVEL_NORMAL:		_compressionLevel = APE_COMPRESSION_LEVEL_NORMAL;			break;
+		case MAC_COMPRESSION_LEVEL_HIGH:		_compressionLevel = APE_COMPRESSION_LEVEL_HIGH;				break;
+		case MAC_COMPRESSION_LEVEL_EXTRA_HIGH:	_compressionLevel = APE_COMPRESSION_LEVEL_EXTRA_HIGH;		break;
+		case MAC_COMPRESSION_LEVEL_INSANE:		_compressionLevel = APE_COMPRESSION_LEVEL_INSANE;			break;
+		default:								_compressionLevel = APE_COMPRESSION_LEVEL_NORMAL;			break;
 	}
 }
 
@@ -291,7 +289,7 @@
 	
 	// Compress the chunk
 	result = _compressor->AddData((unsigned char *)chunk->mBuffers[0].mData, frameCount * _sourceBytesPerFrame);
-	NSAssert(ERROR_SUCCESS == result, NSLocalizedStringFromTable(@"Monkey's Audio compressor error.", @"Exceptions", @""));
+	NSAssert(APE_ERROR_SUCCESS == result, NSLocalizedStringFromTable(@"Monkey's Audio compressor error.", @"Exceptions", @""));
 }	
 
 @end

@@ -21,8 +21,7 @@
 
 #include <mac/All.h>
 #include <mac/MACLib.h>
-#include <mac/APETag.h>
-#include <mac/CharacterHelper.h>
+#include <mac/IAPETag.h>
 
 @interface AudioMetadata (TagMappings)
 + (APE::str_utfn *)		customizeAPETag:(NSString *)tag;
@@ -60,15 +59,15 @@
 	NSString									*bundleVersion			= nil;
 	APE::str_utfn								*chars					= NULL;
 	APE::str_utfn								*tagName				= NULL;
-	APE::CAPETag								*f						= NULL;
+	APE::IAPETag								*f						= NULL;
 	int											result;
 	
 
 	@try {
-		chars = APE::CAPECharacterHelper::GetUTF16FromANSI([[self outputFilename] fileSystemRepresentation]);
+		chars = GetUTFNFromUTF8((const APE::str_utf8 *)[[self outputFilename] fileSystemRepresentation]);
 		NSAssert(NULL != chars, NSLocalizedStringFromTable(@"Unable to allocate memory.", @"Exceptions", @""));
 
-		f = new APE::CAPETag(chars);
+		f = CreateIAPETagFromFilename(chars);
 		NSAssert(NULL != f, NSLocalizedStringFromTable(@"Unable to allocate memory.", @"Exceptions", @""));
 
 		// Album title
@@ -205,7 +204,7 @@
 		f->SetFieldString(L"ENCODING", [[self encoderSettingsString] UTF8String], TRUE);
 		
 		result = f->Save();
-		if(ERROR_SUCCESS != result) {
+		if(APE_ERROR_SUCCESS != result) {
 			@throw [NSException exceptionWithName:@"MACException" reason:NSLocalizedStringFromTable(@"Unable to write the APE tags.", @"Exceptions", @"")
 										 userInfo:[NSDictionary dictionaryWithObjects:[NSArray arrayWithObject:[NSNumber numberWithInt:result]] forKeys:[NSArray arrayWithObject:@"errorCode"]]];
 		}
